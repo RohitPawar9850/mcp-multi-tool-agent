@@ -59,8 +59,27 @@ async def main():
         ]
     }
 )
-   
-    # print(response["messages"][-1].content)
+
+    print("=" * 50)
+    print("MATH QUERY RESPONSE:")
+    print("=" * 50)
+    for msg in math_response["messages"]:
+        print("TYPE:", type(msg).__name__)
+
+        if hasattr(msg, "content"):
+            print("Content:", msg.content)
+
+        if hasattr(msg, "tool_calls") and msg.tool_calls:
+            print("Tool calls:", msg.tool_calls)
+
+        if hasattr(msg, "name") and msg.name:
+            print("Tool name:", msg.name)
+
+        print("-----")
+
+    print("\n" + "=" * 50)
+    print("WEATHER QUERY RESPONSE:")
+    print("=" * 50)
     for msg in response["messages"]:
         print("TYPE:", type(msg).__name__)
 
@@ -70,7 +89,7 @@ async def main():
         if hasattr(msg, "tool_calls") and msg.tool_calls:
             print("Tool calls:", msg.tool_calls)
 
-        if hasattr(msg, "name"):
+        if hasattr(msg, "name") and msg.name:
             print("Tool name:", msg.name)
 
         print("-----")
